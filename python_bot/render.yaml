@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: panelwatch-telegram-monitor
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    healthCheckPath: /health
+    disk:
+      name: panelwatch-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: PANELWATCH_DB_PATH
+        value: /app/data/panelwatch.db
+      - key: PANELWATCH_TIMEZONE
+        value: Asia/Kolkata
+      - key: TELEGRAM_API_ID
+        sync: false
+      - key: TELEGRAM_API_HASH
+        sync: false
+      - key: TELEGRAM_STRING_SESSION
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: PANELWATCH_ENCRYPTION_KEY
+        sync: false
+      - key: PANELWATCH_ADMIN_PASSCODE
+        sync: false

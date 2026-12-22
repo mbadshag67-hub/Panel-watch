@@ -1,0 +1,14 @@
+services:
+  panelwatch:
+    build: .
+    container_name: panelwatch-worker
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - panelwatch_data:/app/data
+    ports:
+      - "8080:8080"
+
+volumes:
+  panelwatch_data:

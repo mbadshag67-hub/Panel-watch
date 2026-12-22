@@ -1,0 +1,6 @@
+{
+  "name": "PanelWatch",
+  "description": "Automated Telegram Free Fire panel monitoring dashboard with night scheduling, morning Telegram reports, scam detection, SQLite storage, and a deployable 24/7 Python worker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

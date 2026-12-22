@@ -1,0 +1,18 @@
+[Unit]
+Description=PanelWatch 24/7 Telegram Free Fire Panel Monitoring Worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=panelwatch
+WorkingDirectory=/opt/panelwatch
+EnvironmentFile=/opt/panelwatch/.env
+ExecStart=/opt/panelwatch/.venv/bin/python /opt/panelwatch/main.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
